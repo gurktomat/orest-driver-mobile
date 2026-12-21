@@ -89,3 +89,29 @@ platform :android do
   end
 end
 
+# Used by the manual workflow "play-production" on this branch: puts ONE tested build, by its version
+# code, from closed testing on sale (Google reviews it first). It refuses when closed testing does not
+# hold exactly that build as its newest, so a later upload cannot go out by accident.
+platform :android do
+  desc "Promote VERSION_CODE from closed testing to production (goes to Google's review)"
+  lane :production_release do
+    key = ENV.fetch("GCLOUD_SERVICE_ACCOUNT_CREDENTIALS")
+    package = ENV.fetch("PACKAGE_NAME")
+    wanted = Integer(ENV.fetch("VERSION_CODE"))
+    newest = google_play_track_version_codes(package_name: package, json_key_data: key, track: "alpha").max
+    UI.user_error!("#{package}: closed testing holds #{newest.inspect}, not #{wanted}") unless newest == wanted
+    supply(
+      package_name: package,
+      json_key_data: key,
+      track: "alpha",
+      track_promote_to: "production",
+      version_code: wanted,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end

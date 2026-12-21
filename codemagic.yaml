@@ -389,3 +389,36 @@ workflows:
           done
     artifacts:
       - out/*
+  # Manual, started through the Codemagic API from this branch with RELEASES, for example
+  # "com.orestexpress.driver:33 com.route_relay_tms:47" (package:version code). Lists production after.
+  play-production:
+    name: Route Relay - put tested Android builds on sale (Google Play production)
+    instance_type: mac_mini_m2
+    max_build_duration: 15
+    environment:
+      groups:
+        - signing
+    scripts:
+      - name: Promote each named build from closed testing to production
+        script: |
+          mkdir -p out
+          test -n "$RELEASES" || { echo "RELEASES is empty"; exit 1; }
+          rc=0
+          for r in $RELEASES; do
+            pkg="${r%%:*}"; code="${r##*:}"
+            if PACKAGE_NAME="$pkg" VERSION_CODE="$code" fastlane android production_release > "out/production-$pkg.txt" 2>&1; then
+              echo "$pkg: version code $code sent to production"
+            else
+              echo "$pkg: REFUSED, see out/production-$pkg.txt"; rc=1
+            fi
+          done
+          exit $rc
+      - name: Read every track of the three apps
+        ignore_failure: true
+        script: |
+          command -v google-play >/dev/null || pip3 install -q codemagic-cli-tools
+          for pkg in com.orestexpress.driver com.route_relay_tms com.orestexpress.floor; do
+            google-play tracks list --package-name "$pkg" --json > "out/$pkg.json" 2> "out/$pkg.err" || echo "tracks list failed for $pkg"
+          done
+    artifacts:
+      - out/*
