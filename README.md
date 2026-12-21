@@ -1,13 +1,13 @@
 # Orest Driver — Android Native App
 
-A Capacitor wrap of the existing PWA at `https://orestexpress.online/driver`,
+A Capacitor wrap of the existing PWA at `https://orestexpress.routerelay.io/driver`,
 giving drivers a real installable Android app with custom notification
 channels, native camera, foreground service, and FCM push.
 
 ## What's done
 
 - **Capacitor 8** project configured to load the live PWA inside a WebView
-  (`server.url = "https://orestexpress.online/driver/dashboard"`).
+  (`server.url = "https://orestexpress.routerelay.io/driver/dashboard"`).
 - **Two notification channels** registered at app start (`MainActivity.java`):
   - `orest_driver_default` — IMPORTANCE_HIGH, vibration, system sound. Used for messages.
   - `orest_driver_urgent` — IMPORTANCE_HIGH, longer vibration. For new load assignments.
@@ -20,14 +20,14 @@ channels, native camera, foreground service, and FCM push.
 - **Driver-message hook** (`services/driver_messages.push_message_to_driver`)
   fires both Web Push (existing PWA) AND FCM (native app) on every dispatcher
   message. Whichever channel the driver has subscribed to wins.
-- **Debug APK built and hosted** at `https://orestexpress.online/orest-driver.apk`.
+- **Debug APK built and hosted** at `https://orestexpress.routerelay.io/orest-driver.apk`.
 - **Driver-portal install card** appears only on Android browsers (not iOS,
   not when running inside the Capacitor WebView), guides driver through
   the one-time install flow.
 
 ## How drivers install
 
-1. Open `https://orestexpress.online/driver` in Chrome on Android.
+1. Open `https://orestexpress.routerelay.io/driver` in Chrome on Android.
 2. Profile tab → green "Install the Orest Driver Android app" card → tap **Download App**.
 3. Open the downloaded `orest-driver.apk` (notification or Files app).
 4. If prompted, allow "Install unknown apps" for the browser/Files app.

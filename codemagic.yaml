@@ -270,7 +270,7 @@ workflows:
           export ANDROID_KEYSTORE_PATH="$CM_BUILD_DIR/orest-driver-mobile/android/app/release.keystore"
           [ -f "$ANDROID_KEYSTORE_PATH" ] || export ANDROID_KEYSTORE_PATH="$(pwd)/app/release.keystore"
           ls -la "$ANDROID_KEYSTORE_PATH" || { echo "keystore not found"; exit 1; }
-          # APK = sideload at orestexpress.online/orest-driver.apk.
+          # APK = sideload at orestexpress.routerelay.io/orest-driver.apk.
           # AAB = Google Play upload format (required since Aug 2021).
           ./gradlew :app:assembleRelease :app:bundleRelease --no-daemon
           ls -la app/build/outputs/apk/release/
@@ -322,7 +322,7 @@ workflows:
         - signing
       vars:
         BUNDLE_ID: "com.orestexpress.driver"
-        STORE_VERSION: "1.6"
+        STORE_VERSION: "1.8"
       xcode: "26.4"
     scripts:
       - name: Upload the App Store listing (text + screenshots)

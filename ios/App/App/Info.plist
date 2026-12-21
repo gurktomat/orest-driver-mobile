@@ -70,7 +70,7 @@
 	     sync with ios.limitsNavigationsToAppBoundDomains in capacitor.config.json. -->
 	<key>WKAppBoundDomains</key>
 	<array>
-		<string>orestexpress.online</string>
+		<string>orestexpress.routerelay.io</string>
 	</array>
 </dict>
 </plist>

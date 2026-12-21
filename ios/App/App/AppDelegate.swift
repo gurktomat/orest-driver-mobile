@@ -230,7 +230,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, MessagingDelegate {
 
 // MARK: - Distribution channel in the user agent
 //
-// The web app (served live from orestexpress.online) has to tell a TestFlight
+// The web app (served live from orestexpress.routerelay.io) has to tell a TestFlight
 // install from an App Store one: drivers still on the beta are told to delete it
 // and install the App Store build, because a TestFlight build expires after 90
 // days and the App Store will not update over it. JS cannot read the receipt, so

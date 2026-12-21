@@ -11,7 +11,7 @@
         Connection-lost screen for the Route Relay Driver native shell.
 
         Capacitor loads this file (server.errorPath) whenever the WebView fails to
-        load https://orestexpress.online: no signal, DNS/TLS failure, server down, or the WebView
+        load https://orestexpress.routerelay.io: no signal, DNS/TLS failure, server down, or the WebView
         content process dying and failing its reload. Before this existed the
         shell just painted `backgroundColor` and the driver saw a black screen.
 
@@ -121,8 +121,8 @@
       (function () {
         "use strict";
 
-        var APP_URL = "https://orestexpress.online/driver/dashboard";
-        var ORIGIN = "https://orestexpress.online";
+        var APP_URL = "https://orestexpress.routerelay.io/driver/dashboard";
+        var ORIGIN = "https://orestexpress.routerelay.io";
         var HEALTH_URL = ORIGIN + "/api/v1/health";
         var ASSET_URL = ORIGIN + "/favicon.ico";
 

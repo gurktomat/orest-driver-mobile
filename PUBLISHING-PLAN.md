@@ -149,7 +149,7 @@ re-cut.
 
 1. Upload an AAB to the Driver **closed (Alpha)** track — manually if the SA invite isn't done.
 2. Complete Play's required app content: content rating questionnaire, target audience 18+,
-   privacy policy URL (`https://orestexpress.online/privacy-policy`), ads declaration (no ads),
+   privacy policy URL (`https://orestexpress.routerelay.io/privacy-policy`), ads declaration (no ads),
    data safety, health apps declaration, app category.
 3. Finish the en-US store listing (needs the screenshots above; a first pass can use
    placeholder-free basic shots and be improved later — listing graphics are editable anytime).

@@ -8,10 +8,10 @@ Codemagic uploads both with the manual workflows "store listing (App Store)" and
 (Google Play)". Edit the text files there, not here. Keep claims matched to shipped features.
 
 ## URLs
-- Support: https://orestexpress.online
+- Support: https://orestexpress.routerelay.io
 - Marketing: https://routerelay.io
-- Privacy policy: https://orestexpress.online/privacy-policy
-- Data deletion: https://orestexpress.online/privacy-policy#data-deletion
+- Privacy policy: https://orestexpress.routerelay.io/privacy-policy
+- Data deletion: https://orestexpress.routerelay.io/privacy-policy#data-deletion
 
 ## Review notes (both stores - paste into review/app-access fields)
 Demo account: phone 7737444848, PIN 8186 (real sandbox driver in production).

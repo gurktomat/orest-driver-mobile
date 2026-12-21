@@ -16,7 +16,7 @@ critical path.
 | targetSdk | 36 (ahead of Play's requirement) | 36 |
 | Privacy declarations | `play-store-assets/data-safety.json` + `ios/App/App/PrivacyInfo.xcprivacy` — **location claims corrected 2026-07-21** (app no longer requests/collects location; b336518 removed the plugin+permissions) | data-safety.json present (no location — correct) |
 | Store graphics | icon-512 ✓, feature graphic ✓, screenshots: `play-store-assets/shots/` (5 sizes incl. Apple 6.9"/6.5") — **empty-state placeholders, re-cut before submitting** (below) | missing icon-512/feature graphic/screenshots |
-| Privacy policy | ✓ live: https://orestexpress.online/privacy-policy | same URL |
+| Privacy policy | ✓ live: https://orestexpress.routerelay.io/privacy-policy | same URL |
 | Listing text | drafts in `play-store-assets/listing-copy.md` | not written |
 
 ## Decisions needed before public release
@@ -42,7 +42,7 @@ critical path.
    graphics: `icon-512.png`, `feature-graphic-1024x500.png`, ≥2 phone screenshots
    from `shots/phone/` (tablet sets optional but present).
 2. Policy → **App content**:
-   - Privacy policy URL: `https://orestexpress.online/privacy-policy`
+   - Privacy policy URL: `https://orestexpress.routerelay.io/privacy-policy`
    - **Data safety** — enter exactly what `data-safety.json` says (location = NOT collected).
    - Content rating questionnaire → Utility/Business → Everyone.
    - Target audience: 18+. Ads: none. News app: no. COVID: no.
@@ -57,7 +57,7 @@ critical path.
 ## Driver → Apple App Store
 
 1. ASC → Orest Driver → App Store tab → **1.0 Prepare for Submission**: description +
-   keywords from `listing-copy.md`, support URL `https://orestexpress.online`,
+   keywords from `listing-copy.md`, support URL `https://orestexpress.routerelay.io`,
    screenshots from `shots/iphone-69/` (6.9" — required; 6.5" set also captured).
 2. **App Privacy** (nutrition labels): mirror `PrivacyInfo.xcprivacy` — collects phone,
    name, email, photos, user ID, device ID, crash/performance data; all linked to

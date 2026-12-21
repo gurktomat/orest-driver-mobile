@@ -16,9 +16,9 @@
 
 	     Re-land it (the two strings below, as an array under that key) once the
 	     capability is enabled - the association file at
-	     https://orestexpress.online/.well-known/apple-app-site-association is
+	     https://orestexpress.routerelay.io/.well-known/apple-app-site-association is
 	     already served and stays inert until then:
-	       applinks:orestexpress.online
-	       webcredentials:orestexpress.online -->
+	       applinks:orestexpress.routerelay.io
+	       webcredentials:orestexpress.routerelay.io -->
 </dict>
 </plist>

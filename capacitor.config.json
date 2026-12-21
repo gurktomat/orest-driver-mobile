@@ -4,13 +4,12 @@
   "webDir": "web",
   "bundledWebRuntime": false,
   "server": {
-    "url": "https://orestexpress.online/driver/dashboard",
+    "url": "https://orestexpress.routerelay.io/driver/dashboard",
     "errorPath": "offline.html",
     "cleartext": false,
     "androidScheme": "https",
     "allowNavigation": [
-      "orestexpress.online",
-      "*.orestexpress.online",
+      "orestexpress.routerelay.io",
       "api.samsara.com",
       "api.tomtom.com",
       "api.mapbox.com"
