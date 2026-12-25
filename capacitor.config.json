@@ -17,7 +17,6 @@
   },
   "android": {
     "allowMixedContent": false,
-    "webContentsDebuggingEnabled": true,
     "backgroundColor": "#0d0f14",
     "zoomEnabled": true
   },

@@ -2,6 +2,8 @@ package com.orestexpress.driver;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
@@ -40,6 +42,26 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         registerNotificationChannels();
         startLoadWatchdog();
+        openApkInTheBrowser();
+    }
+
+    /**
+     * The update screen's "from our website" button points at the app file on our own server. That
+     * address is the app's own since 1.8, so it stays inside this web view, and a web view ignores a
+     * download: the button did nothing. The phone's browser downloads and installs it. Only this file:
+     * a document of the app is behind the sign-in, which the browser does not have.
+     */
+    private void openApkInTheBrowser() {
+        getBridge().getWebView().setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) -> {
+            Uri file = Uri.parse(url);
+            String path = file.getPath();
+            if (!"https".equals(file.getScheme()) || path == null || !path.endsWith(".apk")) return;
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, file).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            } catch (ActivityNotFoundException noBrowser) {
+                // A phone without a browser: the button stays without an answer, as before.
+            }
+        });
     }
 
     private void registerNotificationChannels() {
