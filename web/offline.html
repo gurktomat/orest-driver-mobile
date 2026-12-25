@@ -85,6 +85,15 @@
         font-size: 11px; letter-spacing: .09em; text-transform: uppercase;
         color: #333a46;
       }
+      /* Android in light mode. The driver app follows the phone's mode, and so does the colour of
+         the clock and the battery: on this page, dark for everybody, they were dark on dark
+         (Android 14, 2026-12-25). An iPhone keeps the dark page, where its clock is white. */
+      html.light { color-scheme: light; }
+      .light body { background: #f8f8fb; color: #18181b; }
+      .light .badge { background: rgba(255, 122, 0, .12); color: #c2410c; border-color: rgba(194, 65, 12, .30); }
+      .light p.lede { color: #52525b; }
+      .light .status { color: #63636b; }
+      .light .brand { color: #a1a1aa; }
       @keyframes spin { to { transform: rotate(360deg); } }
       @keyframes breathe {
         0%, 100% { opacity: .35; }
@@ -95,6 +104,11 @@
         button:active { transform: none; }
       }
     </style>
+    <script>
+      if (/Android/.test(navigator.userAgent) && window.matchMedia("(prefers-color-scheme: light)").matches) {
+        document.documentElement.classList.add("light");
+      }
+    </script>
   </head>
   <body>
     <main class="card">
