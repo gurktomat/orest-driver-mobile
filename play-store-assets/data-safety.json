@@ -41,8 +41,7 @@
       "shared": false,
       "optional": false,
       "purposes": [
-        "Account management",
-        "App functionality"
+        "Account management"
       ],
       "_note": "Primary login credential."
     },
@@ -50,9 +49,9 @@
       "type": "Email address",
       "collected": true,
       "shared": false,
-      "optional": true,
+      "optional": false,
       "purposes": [
-        "App functionality"
+        "Account management"
       ]
     },
     {
@@ -66,24 +65,54 @@
       ]
     },
     {
+      "type": "Other in-app messages",
+      "collected": true,
+      "shared": false,
+      "optional": false,
+      "purposes": [
+        "App functionality"
+      ],
+      "_note": "The driver's chat with dispatch."
+    },
+    {
       "type": "Photos",
       "collected": true,
       "shared": false,
-      "optional": true,
+      "optional": false,
       "purposes": [
         "App functionality"
       ],
       "_note": "BOL/POD/damage captures attached to a shipment record."
     },
     {
-      "type": "Device or other IDs",
+      "type": "Other user-generated content",
       "collected": true,
-      "shared": "with Google",
+      "shared": false,
+      "optional": true,
+      "purposes": [
+        "App functionality"
+      ],
+      "_note": "Notes a driver can add and can leave out: time off, inspection, repair request, time correction, answer to a safety review. In the form since 2026-12-26."
+    },
+    {
+      "type": "Other actions",
+      "collected": true,
+      "shared": false,
       "optional": false,
       "purposes": [
         "App functionality"
       ],
-      "_note": "FCM push registration token, biometric refresh-token device id."
+      "_note": "Status taps of a load (arrived, loaded, delivered ...) and the time clock with its breaks, with the name and the time. In the form since 2026-12-26."
+    },
+    {
+      "type": "Device or other IDs",
+      "collected": true,
+      "shared": false,
+      "optional": false,
+      "purposes": [
+        "App functionality"
+      ],
+      "_note": "FCM push registration token, biometric refresh-token device id. Google delivers the alert for us (a service provider), which the form does not count as sharing."
     },
     {
       "type": "Crash logs",
@@ -93,7 +122,7 @@
       "purposes": [
         "Analytics"
       ],
-      "_note": "Sentry. No PII beyond the user-id tag; stack frames are scrubbed for tokens."
+      "_note": "Errors of the page go to our own server (TMS: lib/log/beacon.ts). Sentry is gone."
     },
     {
       "type": "Diagnostics / performance",
@@ -103,7 +132,7 @@
       "purposes": [
         "Analytics"
       ],
-      "_note": "Sentry traces + PostHog page-view samples."
+      "_note": "Part of the same error reports. PostHog is not switched on in production (no host, no key): if it ever is, 'App interactions' must be added to the form."
     }
   ],
   "security_practices": {
@@ -117,5 +146,6 @@
     "If you add a new data type to PrivacyInfo.xcprivacy, add it here too — and vice versa.",
     "If a data type becomes optional (e.g. behind a profile toggle), set 'optional': true and document the toggle path.",
     "Whenever you change a 'shared' answer, sync the iOS App Privacy details in App Store Connect (same data, separate UI)."
-  ]
+  ],
+  "_console": "Read back from the Play Console's preview on 2026-12-26: every answer above is what the form says. Not in the form yet, asked: files and videos a driver attaches in the chat (PDF, video)."
 }
