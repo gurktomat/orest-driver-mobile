@@ -4,19 +4,35 @@
   "data_collected": [
     {
       "type": "Approximate location",
-      "collected": false
+      "collected": true,
+      "shared": false,
+      "ephemeral": true,
+      "optional": true,
+      "purposes": [
+        "App functionality"
+      ],
+      "_note": "Fuel stations near me (since 19a456f, 2026-09-15): the phone's position is sent once, when the driver asks, used to sort the stations and not kept (no table; the web server, the load balancer and the api log the path without its query). In the form since 2026-12-26. Google does not show data that is only used in memory on the store page. If a position is ever stored, or sent while driving, change the answer to 'not ephemeral'. Apple's label needs nothing: data that is not kept is not 'collected' there. Vehicle positions on the dispatch map come from Samsara hardware in the truck, never from this app."
     },
     {
       "type": "Precise location",
-      "collected": false,
-      "_note": "NOT collected since b336518 removed all location permissions and the background-geolocation plugin (verified: no LOCATION in AndroidManifest, no NSLocation strings, no geolocation plugin in package.json). Vehicle positions on the dispatch map come from Samsara telematics hardware in the truck, never from this app. If location is ever re-added, flip this AND re-add the PreciseLocation dict in ios/App/App/PrivacyInfo.xcprivacy."
+      "collected": true,
+      "shared": false,
+      "ephemeral": true,
+      "optional": true,
+      "purposes": [
+        "App functionality"
+      ],
+      "_note": "Fuel stations near me (since 19a456f, 2026-09-15): the phone's position is sent once, when the driver asks, used to sort the stations and not kept (no table; the web server, the load balancer and the api log the path without its query). In the form since 2026-12-26. Google does not show data that is only used in memory on the store page. If a position is ever stored, or sent while driving, change the answer to 'not ephemeral'. Apple's label needs nothing: data that is not kept is not 'collected' there. Vehicle positions on the dispatch map come from Samsara hardware in the truck, never from this app."
     },
     {
       "type": "User IDs (account-level)",
       "collected": true,
       "shared": false,
       "optional": false,
-      "purposes": ["Account management", "App functionality"],
+      "purposes": [
+        "Account management",
+        "App functionality"
+      ],
       "_note": "driver_id internal to the tenant."
     },
     {
@@ -24,7 +40,10 @@
       "collected": true,
       "shared": false,
       "optional": false,
-      "purposes": ["Account management", "App functionality"],
+      "purposes": [
+        "Account management",
+        "App functionality"
+      ],
       "_note": "Primary login credential."
     },
     {
@@ -32,21 +51,28 @@
       "collected": true,
       "shared": false,
       "optional": true,
-      "purposes": ["App functionality"]
+      "purposes": [
+        "App functionality"
+      ]
     },
     {
       "type": "Name",
       "collected": true,
       "shared": false,
       "optional": false,
-      "purposes": ["Account management", "App functionality"]
+      "purposes": [
+        "Account management",
+        "App functionality"
+      ]
     },
     {
       "type": "Photos",
       "collected": true,
       "shared": false,
       "optional": true,
-      "purposes": ["App functionality"],
+      "purposes": [
+        "App functionality"
+      ],
       "_note": "BOL/POD/damage captures attached to a shipment record."
     },
     {
@@ -54,7 +80,9 @@
       "collected": true,
       "shared": "with Google",
       "optional": false,
-      "purposes": ["App functionality"],
+      "purposes": [
+        "App functionality"
+      ],
       "_note": "FCM push registration token, biometric refresh-token device id."
     },
     {
@@ -62,7 +90,9 @@
       "collected": true,
       "shared": false,
       "optional": false,
-      "purposes": ["Analytics"],
+      "purposes": [
+        "Analytics"
+      ],
       "_note": "Sentry. No PII beyond the user-id tag; stack frames are scrubbed for tokens."
     },
     {
@@ -70,7 +100,9 @@
       "collected": true,
       "shared": false,
       "optional": false,
-      "purposes": ["Analytics"],
+      "purposes": [
+        "Analytics"
+      ],
       "_note": "Sentry traces + PostHog page-view samples."
     }
   ],
