@@ -43,12 +43,14 @@ critical path.
    from `shots/phone/` (tablet sets optional but present).
 2. Policy → **App content**:
    - Privacy policy URL: `https://orestexpress.routerelay.io/privacy-policy`
-   - **Data safety** — enter exactly what `data-safety.json` says (location = NOT collected).
+   - **Data safety**: enter exactly what `data-safety.json` says (location: fuel stations near me, not kept).
    - Content rating questionnaire → Utility/Business → Everyone.
    - Target audience: 18+. Ads: none. News app: no. COVID: no.
-   - **App access**: "Restricted access" → demo credentials phone `7737444848`, PIN `8186`,
-     note: *"Driver accounts are provisioned by the carrier's dispatch office; there is no
-     self-signup. The demo account is a real sandbox driver in the production system."*
+   - **App access**: "Restricted access". The sign-in is a driver of the DEMO company and stands
+     only in the stores' own review fields (Play Console > App content > Sign in details; App Store
+     Connect > App Review Information). Never write a phone number or a PIN here: this repository is public.
+     Note: *"Driver accounts are provisioned by the carrier's dispatch office; there is no
+     self-signup. The demo account is a driver of a demo company with invented data."*
 3. Release → promote the latest **internal** build → closed (if the 14-day rule applies)
    or straight to **Production** → roll out (start 20% staged if cautious).
 4. Leave `codemagic.yaml` `track: internal` — CI keeps feeding internal; promote per
@@ -62,8 +64,7 @@ critical path.
 2. **App Privacy** (nutrition labels): mirror `PrivacyInfo.xcprivacy` — collects phone,
    name, email, photos, user ID, device ID, crash/performance data; all linked to
    identity, **none used for tracking, NO location**.
-3. **App Review Information**: demo `7737444848` / `8186` (already on file from
-   TestFlight). Notes field — preempt the two likely flags:
+3. **App Review Information**: the demo company's driver (see App access above). Notes field — preempt the two likely flags:
    - *B2B*: "App for professional drivers of freight carriers using our TMS. Accounts
      are provisioned by the carrier's dispatch — the app has no account creation, so
      Guideline 5.1.1(v) account deletion does not apply; data deletion is available on
@@ -81,8 +82,8 @@ list + video; 2.1 (login issues) → re-verify demo creds before resubmitting; 5
 
 Current shots show an empty dashboard ("No loads assigned") + web-only install banners.
 For the final pass:
-1. Assign the demo driver (`7737444848`) a realistic throwaway load (create via TMS,
-   delete after capture — prod tenant, use the throwaway-shipment recipe).
+1. Use the demo company's driver: it always has a load under way and two delivered ones
+   (`api/scripts/seed_demo_tenant.py` in the TMS repository).
 2. Dismiss the install/push banners in the capture session (or seed their localStorage
    dismiss keys in the script).
 3. `cd play-store-assets && CHROMIUM_PATH=/snap/bin/chromium node capture-screenshots.mjs`

@@ -161,7 +161,7 @@ workflows:
       - name: Publish IPA to App Store Connect (TestFlight)
         script: |
           # Test Information has been populated (feedback email,
-          # reviewer contact, demo creds 7737444848 / 8186, privacy
+          # reviewer contact, demo creds (never write them here), privacy
           # URL). --testflight submits to Apple beta review.
           # --beta-group flags auto-assign the build to each named
           # TestFlight group — without them ASC processes the build

@@ -14,7 +14,7 @@ Codemagic uploads both with the manual workflows "store listing (App Store)" and
 - Data deletion: https://orestexpress.routerelay.io/privacy-policy#data-deletion
 
 ## Review notes (both stores - paste into review/app-access fields)
-Demo account: phone 7737444848, PIN 8186 (real sandbox driver in production).
+Demo account: a driver of the demo company (invented data). Phone and PIN stand only in the stores' own review fields.
 Driver accounts are provisioned by the carrier's dispatch office; the app has no
 account creation. Native capabilities beyond the embedded portal: APNs/FCM push
 with per-type channels, camera document capture, biometric login, offline cache.

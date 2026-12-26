@@ -92,7 +92,7 @@ placeholders** — the demo driver account has no loads and the web install bann
 
 Do this once, properly, and it unblocks four submissions:
 
-1. Stage a throwaway demo load against the demo driver (`7737444848` / PIN `8186`) so the
+1. Sign in as the demo company's driver (never a driver of the live company) so the
    screens show real content.
 2. Dismiss/suppress the web install banners in the capture run.
 3. `npm i --no-save playwright-core`, then capture with `CHROMIUM_PATH=/snap/bin/chromium`.
