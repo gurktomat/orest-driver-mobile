@@ -85,6 +85,26 @@
       "_note": "BOL/POD/damage captures attached to a shipment record."
     },
     {
+      "type": "Videos",
+      "collected": true,
+      "shared": false,
+      "optional": true,
+      "purposes": [
+        "App functionality"
+      ],
+      "_note": "A video a driver attaches in the chat. In the form since 2026-12-26."
+    },
+    {
+      "type": "Files and docs",
+      "collected": true,
+      "shared": false,
+      "optional": true,
+      "purposes": [
+        "App functionality"
+      ],
+      "_note": "PDFs a driver attaches in the chat, to a load or to the own papers. In the form since 2026-12-26."
+    },
+    {
       "type": "Other user-generated content",
       "collected": true,
       "shared": false,
@@ -147,5 +167,6 @@
     "If a data type becomes optional (e.g. behind a profile toggle), set 'optional': true and document the toggle path.",
     "Whenever you change a 'shared' answer, sync the iOS App Privacy details in App Store Connect (same data, separate UI)."
   ],
-  "_console": "Read back from the Play Console's preview on 2026-12-26: every answer above is what the form says. Not in the form yet, asked: files and videos a driver attaches in the chat (PDF, video)."
+  "_console": "Read back from the Play Console's preview on 2026-12-26: every answer above is what the form says.",
+  "_apple": "App Store Connect > App Privacy (web page only, no API), published 2026-12-26: the ten types of ios/App/App/PrivacyInfo.xcprivacy. Messages = Emails or Text Messages, notes and files = Other User Content. Location is not listed there: Apple counts only what is kept."
 }
