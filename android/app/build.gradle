@@ -12,7 +12,8 @@ android {
         // Human-facing version - keep in lockstep with MARKETING_VERSION (x2) in
         // ios/App/App.xcodeproj/project.pbxproj, and bump it BEFORE pushing any
         // user-visible native change (a push to main auto-builds and publishes).
-        versionName "1.10"
+        // A change for Android alone may go ahead of iOS; the next version of both is then the higher number + 1.
+        versionName "1.11"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
@@ -34,8 +35,10 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // Compressed since 2026-12-26 (Google Play asks for it from 2027-02-15). Only the code: the ring tones in res/raw
+            // are found by name, so shrinkResources stays off. What must survive: proguard-rules.pro.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (System.getenv("ANDROID_KEYSTORE_PATH")) {
                 signingConfig signingConfigs.release
             }

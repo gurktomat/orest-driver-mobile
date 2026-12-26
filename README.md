@@ -142,7 +142,7 @@ android {
     buildTypes {
         release {
             signingConfig signingConfigs.release
-            minifyEnabled false
+            minifyEnabled true   // see "Compressed Android code (R8)"
         }
     }
 }
@@ -213,6 +213,19 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
 - **Native camera plugin** — `@capacitor/camera` for higher-res BOL/POD
   capture than the WebView camera input.
 ```
+
+## Compressed Android code (R8)
+
+The release build compresses and renames the app's code (`minifyEnabled true`, since 2026-12-26). Google Play asks for it from
+2027-02-15: at least 25% each of shrinking, optimization and obfuscation, read from the bundle. We stand at about 88%, and the
+download is half as big.
+
+- **What the app finds by name breaks without a build error.** Capacitor finds plugins and their functions by annotations, and the
+  number on the app's icon picks a class for the phone's brand. The rules that keep both are in `android/app/proguard-rules.pro`.
+- `scripts/verify-android-r8.py <app-release.aab>` checks the finished bundle and runs on Codemagic before anything is published. Run
+  it after adding a plugin; a plugin that fails needs a narrow keep rule.
+- Resources are not shrunk (`shrinkResources` stays off): the ring tones in `res/raw` are found by name.
+- A crash report shows short names: `mapping.txt` of that build (Codemagic artifact, and inside the bundle for Play Console) turns them back.
 
 ## Versioning
 

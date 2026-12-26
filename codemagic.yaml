@@ -275,9 +275,16 @@ workflows:
           ./gradlew :app:assembleRelease :app:bundleRelease --no-daemon
           ls -la app/build/outputs/apk/release/
           ls -la app/build/outputs/bundle/release/
+      - name: Check the compressed app
+        script: |
+          # R8 removes what it does not see being used; what the app finds by name breaks silently. Stops the build before anything
+          # is published when a plugin, a phone brand's icon number, a ring tone or Google's percentages are missing.
+          python3 scripts/verify-android-r8.py android/app/build/outputs/bundle/release/app-release.aab
     artifacts:
       - android/app/build/outputs/apk/release/*.apk
       - android/app/build/outputs/bundle/release/*.aab
+      # Turns the short names in a crash report back into ours (Google Play has its own copy in the bundle).
+      - android/app/build/outputs/mapping/release/mapping.txt
     publishing:
       email:
         recipients:
