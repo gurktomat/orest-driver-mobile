@@ -4,25 +4,13 @@
   "data_collected": [
     {
       "type": "Approximate location",
-      "collected": true,
-      "shared": false,
-      "ephemeral": true,
-      "optional": true,
-      "purposes": [
-        "App functionality"
-      ],
-      "_note": "Fuel stations near me (since 19a456f, 2026-09-15): the phone's position is sent once, when the driver asks, used to sort the stations and not kept (no table; the web server, the load balancer and the api log the path without its query). In the form since 2026-12-26. Google does not show data that is only used in memory on the store page. If a position is ever stored, or sent while driving, change the answer to 'not ephemeral'. Apple's label needs nothing: data that is not kept is not 'collected' there. Vehicle positions on the dispatch map come from Samsara hardware in the truck, never from this app."
+      "collected": false,
+      "_note": "The app asks no phone where it is since 2026-12-26 (owner, for privacy): fuel search, navigation and the safety-review lock use the truck's tracker, which is not this app. It did from 2026-09-15 (fuel stations near me). The permissions left both apps' files the same day and are gone from the next version on. A test in the TMS repository (privacy-policy/page.test.tsx) fails if a page ever asks again."
     },
     {
       "type": "Precise location",
-      "collected": true,
-      "shared": false,
-      "ephemeral": true,
-      "optional": true,
-      "purposes": [
-        "App functionality"
-      ],
-      "_note": "Fuel stations near me (since 19a456f, 2026-09-15): the phone's position is sent once, when the driver asks, used to sort the stations and not kept (no table; the web server, the load balancer and the api log the path without its query). In the form since 2026-12-26. Google does not show data that is only used in memory on the store page. If a position is ever stored, or sent while driving, change the answer to 'not ephemeral'. Apple's label needs nothing: data that is not kept is not 'collected' there. Vehicle positions on the dispatch map come from Samsara hardware in the truck, never from this app."
+      "collected": false,
+      "_note": "The app asks no phone where it is since 2026-12-26 (owner, for privacy): fuel search, navigation and the safety-review lock use the truck's tracker, which is not this app. It did from 2026-09-15 (fuel stations near me). The permissions left both apps' files the same day and are gone from the next version on. A test in the TMS repository (privacy-policy/page.test.tsx) fails if a page ever asks again."
     },
     {
       "type": "User IDs (account-level)",
@@ -168,5 +156,5 @@
     "Whenever you change a 'shared' answer, sync the iOS App Privacy details in App Store Connect (same data, separate UI)."
   ],
   "_console": "Read back from the Play Console's preview on 2026-12-26: every answer above is what the form says.",
-  "_apple": "App Store Connect > App Privacy (web page only, no API), published 2026-12-26: the ten types of ios/App/App/PrivacyInfo.xcprivacy. Messages = Emails or Text Messages, notes and files = Other User Content. Location is not listed there: Apple counts only what is kept."
+  "_apple": "App Store Connect > App Privacy (web page only, no API), published 2026-12-26: the ten types of ios/App/App/PrivacyInfo.xcprivacy. Messages = Emails or Text Messages, notes and files = Other User Content. Location is not listed there: the app does not use it."
 }

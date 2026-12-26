@@ -62,8 +62,6 @@
 	<string>Used for voice notes attached to shipment messages.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Used to unlock the driver app without re-typing your password.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Used to find fuel stations near you, to pick the right route points when you open navigation, and to lock safety reviews while the truck is moving. Without it, the fuel search uses your truck's last known position.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<!-- Required for Service Workers in WKWebView (offline app shell). Keep in

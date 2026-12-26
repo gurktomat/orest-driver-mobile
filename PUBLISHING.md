@@ -43,7 +43,7 @@ critical path.
    from `shots/phone/` (tablet sets optional but present).
 2. Policy → **App content**:
    - Privacy policy URL: `https://orestexpress.routerelay.io/privacy-policy`
-   - **Data safety**: enter exactly what `data-safety.json` says (location: fuel stations near me, not kept).
+   - **Data safety**: enter exactly what `data-safety.json` says (no location: the app uses the truck's tracker, never the phone).
    - Content rating questionnaire → Utility/Business → Everyone.
    - Target audience: 18+. Ads: none. News app: no. COVID: no.
    - **App access**: "Restricted access". The sign-in is a driver of the DEMO company and stands

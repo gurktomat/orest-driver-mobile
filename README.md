@@ -208,8 +208,8 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 \
   Replace `android/app/src/main/res/mipmap-*` with branded icons, or use
   `npx @capacitor/assets generate` with a 1024x1024 source.
 - **Release signing** — needed only for Google Play Store distribution.
-- **Background location** — Capacitor `@capawesome/capacitor-background-geolocation`
-  plugin would add this; reuses existing `/driver-portal/location` endpoint.
+- **Location** is not wanted: the app asks no phone where it is (owner, 2026-12-26). Positions come from
+  the tracker in the truck, through the server.
 - **Native camera plugin** — `@capacitor/camera` for higher-res BOL/POD
   capture than the WebView camera input.
 ```
